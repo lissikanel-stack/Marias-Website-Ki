@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="de" class="js">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Facharbeit: KI in Sprach-, Mimik- und Gesichtserkennung</title>
+    <meta name="description" content="Facharbeit von Maria del Mar Panesso über Künstliche Intelligenz in der Sprach-, Mimik-, Stimm- und Gesichtserkennung">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/mediaquery.css" rel="stylesheet">
+    <link href="css/portfolio_style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Optimierte Fonts für bessere Lesbarkeit und Ästhetik */
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Header-Fonts */
+        #logo span {
+            font-family: 'Roboto Condensed', sans-serif !important;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1.2rem;
+        }
+
+        /* Überschrift "Zur Künstlichen Intelligenz" mit Playfair Display */
+        .ki-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #008B8B;
+            text-align: center;
+            margin: 10px 0 30px 0;
+            letter-spacing: 1px;
+        }
+
+        /* Startseite-Text mit Montserrat für bessere Lesbarkeit */
+        .startseite-text {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            margin: 20px 0 40px 0;
+        }
+        .startseite-text h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #008B8B;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+        .startseite-text h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #555;
+            margin: 10px 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .startseite-text p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #333;
+            font-weight: 400;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Themen-Überschrift mit Montserrat */
+        #customers {
+            text-align: center;
+            margin: 40px 0 20px 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .customer-clients {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .customer-clients li {
+            list-style: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            color: #008B8B;
+            background-color: rgba(0, 139, 139, 0.05);
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        /* Themen-Sections mit Playfair Display für Überschriften */
+        .theme-section {
+            margin: 40px 0;
+            padding: 0 20px;
+        }
+        .theme-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #008B8B;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .theme-content {
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #4ECDC4;
+        }
+        .ki-example {
+            background-color: rgba(0, 139, 139, 0.05);
+            border-left: 3px solid #008B8B;
+            padding: 12px;
+            margin: 15px auto;
+            text-align: left;
+            max-width: 700px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.95rem;
+            color: #333;
+            line-height: 1.6;
+        }
+        .ki-challenge {
+            background-color: rgba(211, 47, 47, 0.05);
+            border-left: 3px solid #d32f2f;
+            padding: 12px;
+            margin: 15px auto;
+            text-align: left;
+            max-width: 700px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.95rem;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Umfrage-Link mit Montserrat */
+        .survey-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #008B8B;
+            text-align: center;
+            margin: 50px 0 30px 0;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            display: block;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .survey-title:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Typeform-Container */
+        .typeform-container {
+            width: 100%;
+            height: 600px;
+            margin: 20px 0 40px 0;
+        }
+
+        /* Footer mit Montserrat */
+        #ftitle {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .footer-box-left address,
+        .footer-box-center ul li,
+        .footer-box-right ul li {
+            font-family: 'Roboto', sans-serif;
+        }
+    </style>
+    <script async src="js/fbevents.js"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5JM6J68"></script>
+    <script src="js/jquery-2.2.4.min.js" crossorigin="anonymous"></script>
+    <script src="js/anime.min.js"></script>
+    <script src="js/jsband-min.js"></script>
+    <script src="js/blob-min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.documentElement.className = "js";
+        var supportsCssVars = function() {
+            var e, t = document.createElement("style");
+            t.innerHTML = "root: { --tmp-var: bold; }";
+            document.head.appendChild(t);
+            e = !! (window.CSS && window.CSS.supports && window.CSS.supports("font-weight", "var(--tmp-var)"));
+            t.parentNode.removeChild(t);
+            return e;
+        };
+        supportsCssVars() || alert("Bitte nutze einen modernen Browser, der CSS-Variablen unterstützt.");
+    </script>
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="img/site.webmanifest">
+    <link rel="mask-icon" href="images/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Facharbeit: KI in Sprach-, Mimik- und Gesichtserkennung">
+    <meta property="og:url" content="#">
+    <meta property="og:image" content="images/300x200.jpg">
+    <meta property="og:image:width" content="300px">
+    <meta property="og:image:height" content="200px">
+    <meta property="og:site_name" content="Facharbeit">
+    <meta property="og:description" content="Facharbeit von Maria del Mar Panesso über Künstliche Intelligenz in der Sprach-, Mimik-, Stimm- und Gesichtserkennung">
+    <meta name="twitter:title" content="Facharbeit: KI in Sprach-, Mimik- und Gesichtserkennung">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="#">
+    <meta name="twitter:creator" content="Maria del Mar Panesso">
+    <meta name="twitter:description" content="Facharbeit von Maria del Mar Panesso über Künstliche Intelligenz in der Sprach-, Mimik-, Stimm- und Gesichtserkennung">
+    <meta name="twitter:image" content="#">
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5JM6J68');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Global site tag (gtag.js) - Google ADS -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-992287081"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-38767265-1');
+        gtag('config', 'AW-992287081');
+    </script>
+</head>
+<body class="mainBody" id="start">
+<div class="button-navigator">
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5JM6J68" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+     fbq('init', '378866519373662');
+    fbq('track', 'PageView');
+    </script>
+    <noscript>
+     <img height="1" width="1" alt="Facebook Pixel" src="https://www.facebook.com/tr?id=378866519373662&ev=PageView&noscript=1"/>
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+
+    <div id="blob_container" style="position:fixed; width: 100vw; height: 100vh;top:0;left:0; background: white; z-index:-1;"></div>
+
+    <!-- Header -->
+    <section>
+    <div class="container">
+        <div class="box box-header">
+            <h1 id="intro">
+                <i class="no-wrap">
+                    <span>F</span><span>A</span><span>C</span><span>H</span><span>A</span><span>R</span><span>B</span><span>E</span><span>I</span><span>T</span>
+                </i>
+                <i class="no-wrap">
+                    <span>K</span><span>Ü</span><span>N</span><span>S</span><span>T</span><span>L</span><span>I</span><span>C</span><span>H</span><span>E</span>
+                </i>
+                <i class="no-wrap">
+                    <span>I</span><span>N</span><span>T</span><span>E</span><span>L</span><span>L</span><span>I</span><span>G</span><span>E</span><span>N</span><span>Z</span>
+                </i>
+            </h1>
+        </div>
+    </div>
+    </section>
+
+    <!-- Überschrift "Zur Künstlichen Intelligenz" -->
+    <div class="ki-title">Zur Künstlichen Intelligenz</div>
+
+    <!-- Startseite-Text -->
+    <section>
+    <div class="container">
+        <span class="delegato" id="delegato-testo-1"></span>
+        <div class="box box-pres" id="text1">
+            <p>
+                <span>Künstliche</span>
+                <span>Intelligenz</span>
+                <span>verändert</span>
+                <span>unseren</span>
+                <span>Alltag,</span>
+                <span>ohne</span>
+                <span>dass</span>
+                <span>wir</span>
+                <span>es</span>
+                <span>immer</span>
+                <span>bewusst</span>
+                <span>wahrnehmen.</span>
+            </p>
+            <p>
+                <span>Diese</span>
+                <span>Facharbeit</span>
+                <span>untersucht</span>
+                <span>Spracherkennung,</span>
+                <span>Mimik-,</span>
+                <span>Stimm-</span>
+                <span>und</span>
+                <span>Gesichtserkennung</span>
+                <span>sowie</span>
+                <span>deren</span>
+                <span>ethische</span>
+                <span>Herausforderungen.</span>
+            </p>
+        </div>
+    </div>
+    </section>
+
+    <!-- Themen -->
+    <section>
+    <div class="container">
+      <span class="delegato" id="delegato-testo-2"></span>
+        <div class="box box-customers">
+            <h2 id="customers"><span id="collaborations">
+                <span>T</span><span>H</span><span>E</span><span>M</span><span>E</span><span>N</span></span>
+            </h2>
+            <ul class="customer customer-clients">
+                <li>Spracherkennung</li>
+                <li>Mimikerkennung</li>
+                <li>Stimmerkennung</li>
+                <li>Gesichtserkennung</li>
+                <li>Neuronale Netze</li>
+                <li>Ethik & Bias</li>
+                <li>Datenschutz</li>
+                <li>Deepfakes</li>
+                <li>Emotionserkennung</li>
+                <li>KI-Regulierung</li>
+            </ul>
+        </div>
+    </div>
+    </section>
+
+    <!-- Forschung -->
+    <div class="aa-content">
+      <span class="delegato" id="delegato-testo-3"></span>
+        <div id="award-agency" class="container black">
+            <div class="box" id="awwwards">
+                <h2 id="aa-title">
+                    <span>F</span><span>o</span><span>r</span><span>s</span><span>c</span><span>h</span><span>u</span><span>n</span><span>g</span><span>s</span><span>f</span><span>r</span><span>a</span><span>g</span><span>e</span><span>n</span>
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kapitel -->
+    <div class="container">
+      <span class="delegato" id="delegato-testo-4"></span>
+        <div class="box">
+            <div class="container-box-flex">
+                <div class="box-flex">
+                    <div class="box-flex-left">
+                        <h2 id="services"><span>K</span><span>a</span><span>p</span><span>i</span><span>t</span><span>e</span><span>l</span></h2>
+                    </div>
+                    <div class="box-flex-right">
+                        <div class="box-works">
+                            <div class="work work-1">
+                                <h3>Technische Grundlagen</h3>
+                                <ul id="branding">
+                                    <li>Neuronale Netze</li>
+                                    <li>Deep Learning</li>
+                                    <li>Datenverarbeitung</li>
+                                    <li>Algorithmischer Bias</li>
+                                </ul>
+                            </div>
+                            <div class="work work-2">
+                                <h3>Spracherkennung</h3>
+                                <ul id="web-design">
+                                    <li>Funktionsweise</li>
+                                    <li>Akustische Modelle</li>
+                                    <li>Sprachmodelle</li>
+                                    <li>Transformer-Architekturen</li>
+                                </ul>
+                            </div>
+                            <div class="work work-3">
+                                <h3>Mimikerkennung</h3>
+                                <ul id="advertising">
+                                    <li>Emotionsmodelle</li>
+                                    <li>Convolutional Neural Networks</li>
+                                    <li>Kulturelle Unterschiede</li>
+                                    <li>Ethische Bedenken</li>
+                                </ul>
+                            </div>
+                            <div class="work work-4">
+                                <h3>Gesichtserkennung</h3>
+                                <ul id="social-media">
+                                    <li>Face Detection</li>
+                                    <li>Merkmalextraktion</li>
+                                    <li>Face Matching</li>
+                                    <li>Diskriminierungsrisiken</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spracherkennung im Alltag -->
+    <div class="theme-section">
+        <h2 class="theme-title">SPRACHERKENNUNG IM ALLTAG</h2>
+        <div class="theme-content">
+            <p>Spracherkennung ist heute in fast jedem Smartphone und Navigationssystem integriert. Sie ermöglicht es, Geräte per Sprachbefehl zu steuern – vom Wecker stellen bis zur Navigation.</p>
+            <div class="ki-example">
+                <strong>Alltagsbeispiel:</strong><br>
+                Du sprichst mit deinem Navigationssystem und bittest um die schnellste Route. Die KI erkennt deine Stimme, verarbeitet die Anfrage und leitet dich ans Ziel.
+            </div>
+            <div class="ki-challenge">
+                <strong>Ethische Herausforderung:</strong><br>
+                Datenschutz ist ein zentrales Thema. Unklare Speicherfristen und Weitergabe an Dritte können zu Missbrauch führen.
+            </div>
+        </div>
+    </div>
+
+    <!-- Mimikerkennung im Alltag -->
+    <div class="theme-section">
+        <h2 class="theme-title">MIMIKERKENNUNG IM ALLTAG</h2>
+        <div class="theme-content">
+            <p>Mimikerkennung analysiert Gesichtsausdrücke, um Emotionen wie Freude, Wut oder Überraschung zu erkennen. Diese Technologie wird in der Werbung und Sicherheitstechnik eingesetzt.</p>
+            <div class="ki-example">
+                <strong>Alltagsbeispiel:</strong><br>
+                Eine Kamera in einem Einkaufszentrum erkennt deine Stimmung und passt die Werbung entsprechend an.
+            </div>
+            <div class="ki-challenge">
+                <strong>Ethische Herausforderung:</strong><br>
+                Kulturelle Unterschiede im Ausdruck von Emotionen können zu Fehlinterpretationen führen.
+            </div>
+        </div>
+    </div>
+
+    <!-- Emotionserkennung im Alltag -->
+    <div class="theme-section">
+        <h2 class="theme-title">EMOTIONSERKENNUNG IM ALLTAG</h2>
+        <div class="theme-content">
+            <p>Emotionserkennung geht einen Schritt weiter und versucht, innere Gefühle anhand von Mimik oder Stimme zu erkennen. Anwendungen reichen von personalisierter Werbung bis zu "smarten" Bildungstools.</p>
+            <div class="ki-example">
+                <strong>Alltagsbeispiel:</strong><br>
+                Ein Lernprogramm passt sich deiner vermeintlichen Stimmung an und schlägt Pausen vor.
+            </div>
+            <div class="ki-challenge">
+                <strong>Ethische Herausforderung:</strong><br>
+                Emotionserkennung wirft Fragen nach Autonomie und Privatsphäre auf. Darf eine KI entscheiden, wie du dich fühlst?
+            </div>
+        </div>
+    </div>
+
+    <!-- Umfrage-Link mit dem neuen Link -->
+    <a class="survey-title" href="https://form.typeform.com/to/Elu0pKs2" target="_blank">
+        Hier geht es zur Umfrage
+    </a>
+
+    <!-- Typeform-Container -->
+    <div class="typeform-container">
+        <div data-tf-live="01K9FYCC7655FREPMG1Y57AQ2B"></div>
+        <script src="//embed.typeform.com/next/embed.js"></script>
+    </div>
+
+    <!-- Footer -->
+    <div class="bottom_nav">
+        <div id="edit_button" class="edit_button">
+            <span class="edit_button_point"></span>
+            <span class="edit_button_text"></span>
+            <span class="edit_button_pencil"></span>
+        </div>
+    </div>
+    <div class="cursor">
+        <div class="cursor__inner cursor-circle"></div>
+        <div class="cursor__inner cursor-dot"></div>
+    </div>
+    <footer>
+        <div class="container black">
+          <span class="delegato" id="delegato-testo-5"></span>
+            <div class="box">
+                <div class="top_footer">
+                    <div class="box-title">
+                        <h1 id="ftitle">
+                            <i>
+                                <span>F</span><span>A</span><span>C</span><span>H</span><span>A</span><span>R</span><span>B</span><span>E</span><span>I</span><span>T</span>
+                            </i>
+                            <i>
+                                <span>v</span><span>o</span><span>n</span>
+                            </i>
+                            <i>
+                                <span>M</span><span>a</span><span>r</span><span>i</span><span>a</span><span>&nbsp;</span><span>d</span><span>e</span><span>l</span><span>&nbsp;</span><span>M</span><span>a</span><span>r</span><span>&nbsp;</span><span>P</span><span>a</span><span>n</span><span>e</span><span>s</span><span>s</span><span>o</span>
+                            </i>
+                        </h1>
+                        <div class="contact_overlay"></div>
+                    </div>
+                </div>
+                <div class="bottom_footer">
+                    <div class="footer-box">
+                        <div class="footer-box-left">
+                        <address id="address">Maria del Mar Panesso<br>Facharbeit 12. Klasse<br>Freie Waldorfschule Landsberg</address>
+                        </div>
+                            <div class="footer-box-center">
+                            <ul>
+                                <li>Künstliche Intelligenz</li>
+                                <li>Sprach-, Mimik-, Stimm- und Gesichtserkennung</li>
+                            </ul>
+                            </div>
+                                <div class="footer-box-right">
+                                <ul>
+                                    <li>Technische Funktionsweisen</li>
+                                    <li>Ethisch-psychologische Herausforderungen</li>
+                                </ul>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="box box-topnav">
+        <div class="topnav" id="mytopnav">
+            <div class="logo" id="logo">
+                <a href="#start"><span>Facharbeit KI</span></a>
+            </div>
+        </div>
+    </div>
+    <span class="edit_button_overlay"></span>
+    <script src="js/cursor.js"></script>
+    <script>
+        // Deaktiviere Klick auf den Footer-Titel
+        document.getElementById('ftitle').addEventListener('click', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
